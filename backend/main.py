@@ -1,3 +1,4 @@
+
 import json
 import logging
 import os
@@ -431,7 +432,7 @@ def analyse_live_chat_messages(items, actual_start_time=None):
 
         is_reaction = bool(
             re.search(
-                r"|😂|🤣|😭|🔥|❤️|😍|😮|😱|👏|💀|🎉|💯",
+                r"😂|🤣|😭|🔥|❤️|😍|😮|😱|👏|💀|🎉|💯",
                 message_text
             )
         )
@@ -804,7 +805,12 @@ FILLER_WORDS = ["um", "uh", "erm", "basically", "literally"]
 
 
 def count_phrases(text, phrases):
-    return sum(text.count(phrase) for phrase in phrases)
+    """Count case-insensitive whole-word and whole-phrase matches."""
+    total = 0
+    for phrase in phrases:
+        pattern = r"(?<!\w)" + re.escape(phrase) + r"(?!\w)"
+        total += len(re.findall(pattern, text, flags=re.IGNORECASE))
+    return total
 
 
 def score_highlight(transcript, relevant, window_duration):
@@ -934,6 +940,31 @@ def build_candidates(speech, duration):
     return candidates
 
 
+def build_fallback_candidates(duration):
+    """Create up to MAX_CLIPS evenly distributed fallback clips."""
+    if duration <= 0:
+        return []
+
+    count = min(MAX_CLIPS, max(1, int((duration + 29) // 30)))
+    clip_length = min(35.0, duration / count)
+
+    if count == 1:
+        starts = [max(0.0, (duration - clip_length) / 2)]
+    else:
+        spacing = (duration - clip_length) / (count - 1)
+        starts = [index * spacing for index in range(count)]
+
+    return [
+        {
+            "start": round(start, 3),
+            "end": round(min(duration, start + clip_length), 3),
+            "score": 1,
+            "transcript": ""
+        }
+        for start in starts
+    ]
+
+
 def select_best_candidates(candidates):
     ranked = sorted(
         candidates,
@@ -966,13 +997,6 @@ def select_best_candidates(candidates):
             overlap_ratio = overlap / shorter if shorter > 0 else 0
 
             if overlap_ratio > 0.35:
-                overlaps = True
-                break
-
-            if (
-                candidate["start"] < existing["end"] + 2
-                and candidate["end"] > existing["start"] - 2
-            ):
                 overlaps = True
                 break
 
@@ -1089,12 +1113,7 @@ def analyse_video(job_id, video_path):
                 logger.exception("Scene detection failed for %s", job_id)
 
         if not candidates:
-            candidates.append({
-                "start": 0,
-                "end": min(duration, 30),
-                "score": 1,
-                "transcript": ""
-            })
+            candidates = build_fallback_candidates(duration)
 
         selected = select_best_candidates(candidates)
 
