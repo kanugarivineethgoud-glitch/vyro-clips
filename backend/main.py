@@ -431,7 +431,7 @@ def analyse_live_chat_messages(items, actual_start_time=None):
 
         is_reaction = bool(
             re.search(
-                r"!|😂|🤣|😭|🔥|❤️|😍|😮|😱|👏|💀|🎉|💯",
+                r"|😂|🤣|😭|🔥|❤️|😍|😮|😱|👏|💀|🎉|💯",
                 message_text
             )
         )
