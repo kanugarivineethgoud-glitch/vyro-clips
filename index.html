@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,245 +8,71 @@
 
 <style>
 :root{
-  --bg:#080a12;
-  --panel:#111522;
-  --panel2:#181e2d;
-  --line:#293149;
-  --text:#f5f6fb;
-  --muted:#929bb2;
-  --purple:#8b5cf6;
-  --blue:#38bdf8;
-  --green:#22c55e;
-  --red:#fb7185;
-  --radius:17px;
+  --bg:#080a12;--panel:#111522;--panel2:#181e2d;--line:#293149;
+  --text:#f5f6fb;--muted:#929bb2;--purple:#8b5cf6;--blue:#38bdf8;
+  --green:#22c55e;--red:#fb7185;--radius:17px;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:1250px;margin:auto;padding:20px}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:12px 0 25px;
-}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0 25px}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--purple)}
-.version{
-  color:var(--muted);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:6px 12px;
-  font-size:12px;
-}
-.hero{
-  padding:30px;
-  border:1px solid var(--line);
-  border-radius:22px;
-  background:
-    radial-gradient(circle at 85% 20%,#5631a533,transparent 35%),
-    linear-gradient(135deg,#171b2c,#0d1020);
-  margin-bottom:22px;
-}
-.eyebrow{
-  color:#b49aff;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-}
+.version{color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px}
+.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 85% 20%,#5631a533,transparent 35%),linear-gradient(135deg,#171b2c,#0d1020);margin-bottom:22px}
+.eyebrow{color:#b49aff;font-size:12px;font-weight:800;letter-spacing:2px}
 h1{font-size:clamp(29px,5vw,48px);margin:12px 0}
 .hero p{color:var(--muted);max-width:700px;line-height:1.7}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:21px;
-  min-width:0;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-width:0}
 .full{grid-column:1/-1}
 h2{font-size:18px;margin:0 0 8px}
 h3{font-size:15px;margin:18px 0 10px}
 .sub{font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0 17px}
-label{
-  display:block;
-  color:#c4cbe0;
-  font-size:13px;
-  margin:13px 0 7px;
-}
-input,select{
-  width:100%;
-  padding:13px 14px;
-  border-radius:11px;
-  border:1px solid var(--line);
-  background:#090d18;
-  color:var(--text);
-  outline:none;
-}
+label{display:block;color:#c4cbe0;font-size:13px;margin:13px 0 7px}
+input,select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#090d18;color:var(--text);outline:none}
 input:focus,select:focus{border-color:var(--purple)}
-button{
-  border:0;
-  border-radius:11px;
-  padding:12px 16px;
-  color:white;
-  font-weight:750;
-  background:linear-gradient(135deg,#8b5cf6,#6540d5);
-}
-button.secondary{
-  background:#222a3d;
-  border:1px solid var(--line);
-}
+button{border:0;border-radius:11px;padding:12px 16px;color:white;font-weight:750;background:linear-gradient(135deg,#8b5cf6,#6540d5)}
+button.secondary{background:#222a3d;border:1px solid var(--line)}
 button.blue{background:#087ca8}
 button.green{background:#15803d}
 button.danger{background:#9f2942}
 button:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.notice{
-  padding:12px 14px;
-  background:#171d2d;
-  border:1px solid var(--line);
-  border-radius:11px;
-  color:#bac4dc;
-  font-size:12px;
-  line-height:1.6;
-  margin-top:13px;
-}
-.status{
-  padding:10px 12px;
-  border-radius:10px;
-  background:#171d2d;
-  color:var(--muted);
-  font-size:13px;
-  margin-top:13px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.status.good{color:#86efac}
-.status.bad{color:#fda4af}
-.status.info{color:#93c5fd}
-.video-info{
-  display:grid;
-  grid-template-columns:160px 1fr;
-  gap:15px;
-  align-items:start;
-  margin-top:16px;
-}
-.video-info img{
-  width:100%;
-  border-radius:12px;
-  background:#080a12;
-}
+.notice{padding:12px 14px;background:#171d2d;border:1px solid var(--line);border-radius:11px;color:#bac4dc;font-size:12px;line-height:1.6;margin-top:13px}
+.status{padding:10px 12px;border-radius:10px;background:#171d2d;color:var(--muted);font-size:13px;margin-top:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.status.good{color:#86efac}.status.bad{color:#fda4af}.status.info{color:#93c5fd}
+.video-info{display:grid;grid-template-columns:160px 1fr;gap:15px;align-items:start;margin-top:16px}
+.video-info img{width:100%;border-radius:12px;background:#080a12}
 .video-info h3{margin:0 0 8px}
 .small{font-size:12px;color:var(--muted);line-height:1.6}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:15px;
-}
-.stat{
-  padding:14px;
-  background:#0b1020;
-  border:1px solid var(--line);
-  border-radius:12px;
-}
-.stat strong{display:block;font-size:23px}
-.stat span{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.stat{padding:14px;background:#0b1020;border:1px solid var(--line);border-radius:12px}
+.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
 .chat-list,.topic-list,.clip-list{display:grid;gap:9px;margin-top:12px}
-.chat-item,.topic-item,.clip{
-  background:#0b1020;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-  overflow-wrap:anywhere;
-}
+.chat-item,.topic-item,.clip{background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-wrap:anywhere}
 .chat-item strong{font-size:12px;color:#c4b5fd}
 .chat-item p{font-size:13px;margin:5px 0 0;line-height:1.5}
 .topic-item{display:flex;justify-content:space-between;font-size:13px}
-.progress{
-  height:9px;
-  background:#252b3b;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
-}
-.progress div{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--purple),var(--blue));
-  transition:width .3s;
-}
-.clip{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:12px;
-  align-items:center;
-}
+.progress{height:9px;background:#252b3b;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--blue));transition:width .3s}
+.clip{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .clip strong{display:block;font-size:14px}
 .clip span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
-.clip a{
-  display:inline-block;
-  text-decoration:none;
-  background:#15803d;
-  color:white;
-  padding:10px 13px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:800;
-}
-video{
-  width:100%;
-  max-height:420px;
-  background:#000;
-  border-radius:12px;
-  margin-top:13px;
-}
-.file-box{
-  border:1px dashed #515b78;
-  border-radius:13px;
-  padding:18px;
-  background:#0b1020;
-}
-footer{
-  text-align:center;
-  padding:30px 10px;
-  color:#68728c;
-  font-size:12px;
-}
+.clip a{display:inline-block;text-decoration:none;background:#15803d;color:white;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:800}
+video{width:100%;max-height:420px;background:#000;border-radius:12px;margin-top:13px}
+.file-box{border:1px dashed #515b78;border-radius:13px;padding:18px;background:#0b1020}
+footer{text-align:center;padding:30px 10px;color:#68728c;font-size:12px}
 .hidden{display:none!important}
-@media(max-width:760px){
-  .app{padding:13px}
-  .grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .hero{padding:22px}
-  .card{padding:17px}
-  .video-info{grid-template-columns:110px 1fr}
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .stat{padding:10px}
-  .stat strong{font-size:19px}
-}
-@media(max-width:390px){
-  .video-info{grid-template-columns:1fr}
-  .video-info img{max-width:220px}
-  .clip{grid-template-columns:1fr}
-}
+@media(max-width:760px){.app{padding:13px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:22px}.card{padding:17px}.video-info{grid-template-columns:110px 1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat strong{font-size:19px}}
+@media(max-width:390px){.video-info{grid-template-columns:1fr}.video-info img{max-width:220px}.clip{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 <div class="app">
-
 <header>
   <div class="logo">VYRO<span> CLIPS</span></div>
   <div class="version">AI VIDEO STUDIO · 4.1</div>
@@ -256,189 +81,102 @@ footer{
 <section class="hero">
   <div class="eyebrow">AI HIGHLIGHT INTELLIGENCE</div>
   <h1>Turn videos into<br>moments that matter.</h1>
-  <p>
-    Analyse YouTube videos, inspect live streams, understand audience
-    activity and create downloadable clips from video footage you
-    own or are authorised to use.
-  </p>
+  <p>Analyse YouTube videos, inspect live streams, understand audience activity and create downloadable clips from video footage you own or are authorised to use.</p>
 </section>
 
 <div class="grid">
-
 <section class="card full">
   <h2>01 — YouTube Inspector</h2>
-  <p class="sub">
-    Inspect regular YouTube videos and live streams using their URL.
-  </p>
-
+  <p class="sub">Inspect regular YouTube videos and live streams using their URL.</p>
   <label for="youtubeUrl">YouTube video or live URL</label>
-  <input id="youtubeUrl" type="url"
-    placeholder="https://www.youtube.com/watch?v=..."
-    autocomplete="url">
-
+  <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
   <div class="actions">
     <button id="inspectBtn" onclick="inspectYoutube()">Inspect video</button>
     <button class="blue" id="liveBtn" onclick="checkLive()">Check live status</button>
   </div>
-
   <div id="inspectStatus" class="status">Waiting for a YouTube URL.</div>
-
   <div id="videoInfo" class="video-info hidden">
     <img id="ytThumbnail" alt="YouTube thumbnail">
     <div>
-      <h3 id="ytTitle"></h3>
-      <div class="small" id="ytChannel"></div>
-      <div class="small" id="ytVideoId"></div>
-      <div class="small" id="ytPublished"></div>
+      <h3 id="ytTitle"></h3><div class="small" id="ytChannel"></div>
+      <div class="small" id="ytVideoId"></div><div class="small" id="ytPublished"></div>
       <div class="small" id="ytDuration"></div>
     </div>
   </div>
-
   <div id="liveStatus" class="status hidden"></div>
-
-  <div class="notice">
-    <strong>Important:</strong> Inspecting a YouTube URL does not
-    download its video footage. To generate MP4 clips, upload the
-    matching video file that you own or have permission to use.
-  </div>
+  <div class="notice"><strong>Important:</strong> Inspecting a YouTube URL does not download its video footage. To generate MP4 clips, upload the matching video file that you own or have permission to use.</div>
 </section>
 
 <section class="card full">
   <h2>02 — LivePulse & Chat Intelligence</h2>
-  <p class="sub">
-    Read accessible live-chat activity and identify audience reactions
-    and discussion topics.
-  </p>
-
+  <p class="sub">Read accessible live-chat activity and identify audience reactions and discussion topics.</p>
   <div class="actions">
     <button id="chatStartBtn" class="green" onclick="startChat()">Start chat analysis</button>
     <button id="chatStopBtn" class="secondary" onclick="stopChat()" disabled>Stop analysis</button>
     <button class="secondary" onclick="clearChat()">Clear results</button>
   </div>
-
   <div id="chatStatus" class="status">Chat analysis is stopped.</div>
-
   <div class="stats">
-    <div class="stat">
-      <strong id="messageCount">0</strong>
-      <span>MESSAGES</span>
-    </div>
-    <div class="stat">
-      <strong id="questionCount">0</strong>
-      <span>QUESTIONS</span>
-    </div>
-    <div class="stat">
-      <strong id="reactionCount">0</strong>
-      <span>REACTIONS</span>
-    </div>
+    <div class="stat"><strong id="messageCount">0</strong><span>MESSAGES</span></div>
+    <div class="stat"><strong id="questionCount">0</strong><span>QUESTIONS</span></div>
+    <div class="stat"><strong id="reactionCount">0</strong><span>REACTIONS</span></div>
   </div>
-
   <div class="grid" style="margin-top:15px">
-    <div>
-      <h3>Trending topics</h3>
-      <div id="topics" class="topic-list">
-        <div class="small">No topics collected yet.</div>
-      </div>
-    </div>
-    <div>
-      <h3>Recent messages</h3>
-      <div id="chatMessages" class="chat-list">
-        <div class="small">No messages collected yet.</div>
-      </div>
-    </div>
+    <div><h3>Trending topics</h3><div id="topics" class="topic-list"><div class="small">No topics collected yet.</div></div></div>
+    <div><h3>Recent messages</h3><div id="chatMessages" class="chat-list"><div class="small">No messages collected yet.</div></div></div>
   </div>
-
-  <div class="notice">
-    Chat activity is not automatically synchronised with video
-    timestamps. Public chat replay may also be unavailable after
-    a live stream ends.
-  </div>
+  <div class="notice">Chat activity is not automatically synchronised with video timestamps. Public chat replay may also be unavailable after a live stream ends.</div>
 </section>
 
 <section class="card">
   <h2>03 — Import Video</h2>
-  <p class="sub">
-    Upload a video file for actual AI highlight detection and MP4 export.
-  </p>
-
+  <p class="sub">Upload a video file for actual AI highlight detection and MP4 export.</p>
   <label for="sourceMode">Video source</label>
   <select id="sourceMode" onchange="sourceChanged()">
     <option value="upload">Uploaded video</option>
     <option value="youtube">YouTube link + matching footage</option>
   </select>
-
   <div id="uploadYoutubeWrap" class="hidden">
     <label for="uploadYoutubeUrl">Matching YouTube URL</label>
-    <input id="uploadYoutubeUrl" type="url"
-      placeholder="Paste the original YouTube URL">
+    <input id="uploadYoutubeUrl" type="url" placeholder="Paste the original YouTube URL">
   </div>
-
   <label>Select video file</label>
   <div class="file-box">
-    <input id="videoFile" type="file"
-      accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-msvideo,.m4v">
+    <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-msvideo,.m4v">
     <p class="small">MP4, MOV, MKV, WEBM, AVI or M4V · Maximum 250 MB</p>
   </div>
-
   <div id="previewWrap" class="hidden">
-    <h3>Video preview</h3>
-    <video id="videoPreview" controls playsinline></video>
+    <h3>Video preview</h3><video id="videoPreview" controls playsinline></video>
     <div id="fileDetails" class="small"></div>
   </div>
-
-  <div class="actions">
-    <button id="uploadBtn" onclick="uploadVideo()">Upload & generate clips</button>
-  </div>
-
+  <div class="actions"><button id="uploadBtn" onclick="uploadVideo()">Upload & generate clips</button></div>
   <div id="uploadStatus" class="status">Choose a video to get started.</div>
 </section>
 
 <section class="card">
   <h2>04 — AI Processing</h2>
-  <p class="sub">
-    Track your upload, transcription, highlight detection and clip export.
-  </p>
-
+  <p class="sub">Track your upload, transcription, highlight detection and clip export.</p>
   <div id="jobStatus" class="status">No active job.</div>
-
-  <div class="progress">
-    <div id="progressBar"></div>
-  </div>
-
+  <div class="progress"><div id="progressBar"></div></div>
   <p class="small" id="progressText">0%</p>
-
-  <div class="notice">
-    VYRO uses speech transcription and highlight-scoring heuristics.
-    Results can vary depending on audio quality and video content.
-  </div>
+  <div class="notice">VYRO uses speech transcription and highlight-scoring heuristics. Results can vary depending on audio quality and video content.</div>
 </section>
 
 <section class="card full">
   <h2>05 — Generated Clips</h2>
-  <p class="sub">
-    Your exported MP4 clips will appear here when processing finishes.
-  </p>
-
-  <div id="clips" class="clip-list">
-    <div class="small">No clips generated yet.</div>
-  </div>
+  <p class="sub">Your exported MP4 clips will appear here when processing finishes.</p>
+  <div id="clips" class="clip-list"><div class="small">No clips generated yet.</div></div>
 </section>
 
 <section class="card full">
   <h2>06 — System Connection</h2>
   <p class="sub">Check whether the VYRO backend is reachable.</p>
-  <div class="actions">
-    <button class="secondary" onclick="checkHealth()">Check backend</button>
-  </div>
+  <div class="actions"><button class="secondary" onclick="checkHealth()">Check backend</button></div>
   <div id="healthStatus" class="status">Connection not checked yet.</div>
 </section>
-
 </div>
 
-<footer>
-  VYRO CLIPS · AI VIDEO STUDIO · 2026
-</footer>
-
+<footer>VYRO CLIPS · AI VIDEO STUDIO · 2026</footer>
 </div>
 
 <script>
@@ -454,557 +192,349 @@ let chatRunning = false;
 let chatBusy = false;
 let chatPageToken = null;
 let chatSeen = new Set();
-
-let chatTotals = {
-  messages: 0,
-  questions: 0,
-  reactions: 0
-};
-
+let chatTotals = {messages:0,questions:0,reactions:0};
 let selectedVideoUrl = null;
 
 /* HELPERS */
-function $(id) {
-  return document.getElementById(id);
+function $(id){return document.getElementById(id)}
+
+function setStatus(id,message,type=""){
+  const element=$(id);
+  element.textContent=message;
+  element.className="status"+(type?" "+type:"");
 }
 
-function setStatus(id, message, type = "") {
-  const element = $(id);
-  element.textContent = message;
-  element.className = "status" + (type ? " " + type : "");
-}
-
-async function apiRequest(path, options = {}) {
-  const response = await fetch(API_BASE + path, options);
-  let data = {};
-
-  try {
-    data = await response.json();
-  } catch {
-    data = {};
+async function apiRequest(path,options={}){
+  const response=await fetch(API_BASE+path,options);
+  let data={};
+  try{data=await response.json()}catch{data={}}
+  if(!response.ok){
+    throw new Error(data.detail||data.message||"Request failed ("+response.status+")");
   }
-
-  if (!response.ok) {
-    throw new Error(
-      data.detail || data.message || "Request failed (" + response.status + ")"
-    );
-  }
-
   return data;
 }
 
-function getYoutubeUrl() {
-  return $("youtubeUrl").value.trim();
-}
+function getYoutubeUrl(){return $("youtubeUrl").value.trim()}
 
-function validateYoutubeInput() {
-  const url = getYoutubeUrl();
-
-  if (!url) {
-    throw new Error("Please enter a YouTube URL first.");
-  }
-
+function validateYoutubeInput(){
+  const url=getYoutubeUrl();
+  if(!url)throw new Error("Please enter a YouTube URL first.");
   return url;
 }
 
+/*
+ * Resolve clip links against the backend, not the frontend website.
+ * The API currently returns the relative path in clip.download.
+ * Only HTTPS URLs on the configured API host are accepted.
+ */
+function resolveClipDownloadUrl(clip){
+  const candidates=[
+    clip && clip.download,
+    clip && clip.download_url,
+    clip && clip.url,
+    clip && clip.filename ? "/clips/"+clip.filename : ""
+  ];
+
+  for(const candidate of candidates){
+    if(typeof candidate!=="string"||!candidate.trim())continue;
+    try{
+      const resolved=new URL(candidate.trim(),API_BASE);
+      const apiOrigin=new URL(API_BASE).origin;
+      if(resolved.protocol==="https:"&&resolved.origin===apiOrigin){
+        return resolved.href;
+      }
+    }catch(error){
+      // Ignore malformed or unsafe candidate and try the next field.
+    }
+  }
+  return "";
+}
+
+function getClipDuration(clip){
+  const explicit=Number(clip && clip.duration);
+  if(Number.isFinite(explicit)&&explicit>0)return explicit;
+  const start=Number(clip && clip.start);
+  const end=Number(clip && clip.end);
+  if(Number.isFinite(start)&&Number.isFinite(end)&&end>=start)return end-start;
+  return 0;
+}
+
 /* SOURCE MODE */
-function sourceChanged() {
-  const mode = $("sourceMode").value;
-  $("uploadYoutubeWrap").classList.toggle("hidden", mode !== "youtube");
+function sourceChanged(){
+  const mode=$("sourceMode").value;
+  $("uploadYoutubeWrap").classList.toggle("hidden",mode!=="youtube");
 }
 
 /* YOUTUBE INSPECTOR */
-async function inspectYoutube() {
-  const button = $("inspectBtn");
-
-  try {
-    const url = validateYoutubeInput();
-    button.disabled = true;
-
-    setStatus("inspectStatus", "Inspecting YouTube video...", "info");
-
-    const data = await apiRequest("/youtube/inspect", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({url})
+async function inspectYoutube(){
+  const button=$("inspectBtn");
+  try{
+    const url=validateYoutubeInput();
+    button.disabled=true;
+    setStatus("inspectStatus","Inspecting YouTube video...","info");
+    const data=await apiRequest("/youtube/inspect",{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})
     });
-
-    const video = data.video || data;
-
-    $("ytTitle").textContent = video.title || data.title || "Unknown title";
-    $("ytChannel").textContent =
-      "Channel: " + (video.channel || data.channel || "Unknown");
-
-    $("ytVideoId").textContent =
-      "Video ID: " + (video.video_id || data.video_id || "");
-
-    $("ytPublished").textContent =
-      video.published_at ? "Published: " + video.published_at : "";
-
-    $("ytDuration").textContent =
-      video.duration ? "Duration: " + video.duration : "";
-
-    if (video.thumbnail || data.thumbnail) {
-      $("ytThumbnail").src = video.thumbnail || data.thumbnail;
-    }
-
+    const video=data.video||data;
+    $("ytTitle").textContent=video.title||data.title||"Unknown title";
+    $("ytChannel").textContent="Channel: "+(video.channel||data.channel||"Unknown");
+    $("ytVideoId").textContent="Video ID: "+(video.video_id||data.video_id||"");
+    $("ytPublished").textContent=video.published_at?"Published: "+video.published_at:"";
+    $("ytDuration").textContent=video.duration?"Duration: "+video.duration:"";
+    if(video.thumbnail||data.thumbnail)$("ytThumbnail").src=video.thumbnail||data.thumbnail;
     $("videoInfo").classList.remove("hidden");
-
-    setStatus(
-      "inspectStatus",
-      "Video inspection completed. Matching footage is still required for MP4 clipping.",
-      "good"
-    );
-
-  } catch (error) {
-    setStatus("inspectStatus", error.message, "bad");
-  } finally {
-    button.disabled = false;
-  }
+    setStatus("inspectStatus","Video inspection completed. Matching footage is still required for MP4 clipping.","good");
+  }catch(error){
+    setStatus("inspectStatus",error.message,"bad");
+  }finally{button.disabled=false}
 }
 
 /* LIVE STATUS */
-async function checkLive() {
-  const button = $("liveBtn");
-
-  try {
-    const url = validateYoutubeInput();
-
-    button.disabled = true;
-    setStatus("liveStatus", "Checking live status...", "info");
+async function checkLive(){
+  const button=$("liveBtn");
+  try{
+    const url=validateYoutubeInput();
+    button.disabled=true;
+    setStatus("liveStatus","Checking live status...","info");
     $("liveStatus").classList.remove("hidden");
-
-    const data = await apiRequest("/youtube/live-status", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({url})
+    const data=await apiRequest("/youtube/live-status",{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})
     });
-
-    let message = data.status || "Status unavailable";
-
-    if (data.title) message += "\n" + data.title;
-
-    if (data.is_live) {
-      message += "\nThis stream is currently live.";
-    } else if (data.is_upcoming) {
-      message += "\nThis stream is upcoming.";
-    } else {
-      message += "\nThis video is not currently live.";
-    }
-
-    setStatus("liveStatus", message, "good");
-
-  } catch (error) {
-    setStatus("liveStatus", error.message, "bad");
+    let message=data.status||"Status unavailable";
+    if(data.title)message+="\n"+data.title;
+    if(data.is_live)message+="\nThis stream is currently live.";
+    else if(data.is_upcoming)message+="\nThis stream is upcoming.";
+    else message+="\nThis video is not currently live.";
+    setStatus("liveStatus",message,"good");
+  }catch(error){
+    setStatus("liveStatus",error.message,"bad");
     $("liveStatus").classList.remove("hidden");
-  } finally {
-    button.disabled = false;
-  }
+  }finally{button.disabled=false}
 }
 
 /* CHAT ANALYSIS */
-function clearChat() {
+function clearChat(){
   chatSeen.clear();
-
-  chatTotals = {messages: 0, questions: 0, reactions: 0};
-  chatPageToken = null;
-
-  $("messageCount").textContent = "0";
-  $("questionCount").textContent = "0";
-  $("reactionCount").textContent = "0";
-
-  $("topics").innerHTML =
-    '<div class="small">No topics collected yet.</div>';
-
-  $("chatMessages").innerHTML =
-    '<div class="small">No messages collected yet.</div>';
+  chatTotals={messages:0,questions:0,reactions:0};
+  chatPageToken=null;
+  $("messageCount").textContent="0";
+  $("questionCount").textContent="0";
+  $("reactionCount").textContent="0";
+  $("topics").innerHTML='<div class="small">No topics collected yet.</div>';
+  $("chatMessages").innerHTML='<div class="small">No messages collected yet.</div>';
 }
 
-function renderChatAnalysis(analysis) {
-  if (!analysis) return;
-
-  $("topics").innerHTML = "";
-  const topics = analysis.top_topics || [];
-
-  if (!topics.length) {
-    $("topics").innerHTML =
-      '<div class="small">No topics detected yet.</div>';
-  } else {
-    topics.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "topic-item";
-
-      const name = document.createElement("span");
-      name.textContent = item.topic || "Topic";
-
-      const count = document.createElement("strong");
-      count.textContent = item.count ?? 0;
-
-      row.append(name, count);
-      $("topics").appendChild(row);
+function renderChatAnalysis(analysis){
+  if(!analysis)return;
+  $("topics").innerHTML="";
+  const topics=analysis.top_topics||[];
+  if(!topics.length){
+    $("topics").innerHTML='<div class="small">No topics detected yet.</div>';
+  }else{
+    topics.forEach(item=>{
+      const row=document.createElement("div");row.className="topic-item";
+      const name=document.createElement("span");name.textContent=item.topic||"Topic";
+      const count=document.createElement("strong");count.textContent=item.count??0;
+      row.append(name,count);$("topics").appendChild(row);
     });
   }
-
-  const messages = analysis.recent_messages || [];
-  messages.forEach(item => addChatMessage(item));
+  (analysis.recent_messages||[]).forEach(item=>addChatMessage(item));
 }
 
-function addChatMessage(item) {
-  const message = item.message || "";
-  const author = item.author || "Viewer";
-
-  const key = author + "|" + message + "|" + (item.published_at || "");
-
-  if (chatSeen.has(key)) return;
+function addChatMessage(item){
+  const message=item.message||"";
+  const author=item.author||"Viewer";
+  const key=author+"|"+message+"|"+(item.published_at||"");
+  if(chatSeen.has(key))return;
   chatSeen.add(key);
-
-  const container = $("chatMessages");
-
-  if (container.querySelector(".small")) {
-    container.innerHTML = "";
-  }
-
-  const row = document.createElement("div");
-  row.className = "chat-item";
-
-  const name = document.createElement("strong");
-  name.textContent = author;
-
-  const text = document.createElement("p");
-  text.textContent = message;
-
-  row.append(name, text);
-  container.prepend(row);
-
-  while (container.children.length > 30) {
-    container.removeChild(container.lastChild);
-  }
+  const container=$("chatMessages");
+  if(container.querySelector(".small"))container.innerHTML="";
+  const row=document.createElement("div");row.className="chat-item";
+  const name=document.createElement("strong");name.textContent=author;
+  const text=document.createElement("p");text.textContent=message;
+  row.append(name,text);container.prepend(row);
+  while(container.children.length>30)container.removeChild(container.lastChild);
 }
 
-function updateChatStats(analysis) {
-  if (!analysis) return;
-
-  chatTotals.messages += Number(analysis.message_count || 0);
-  chatTotals.questions += Number(analysis.question_count || 0);
-  chatTotals.reactions += Number(analysis.reaction_count || 0);
-
-  $("messageCount").textContent = chatTotals.messages;
-  $("questionCount").textContent = chatTotals.questions;
-  $("reactionCount").textContent = chatTotals.reactions;
-
+function updateChatStats(analysis){
+  if(!analysis)return;
+  chatTotals.messages+=Number(analysis.message_count||0);
+  chatTotals.questions+=Number(analysis.question_count||0);
+  chatTotals.reactions+=Number(analysis.reaction_count||0);
+  $("messageCount").textContent=chatTotals.messages;
+  $("questionCount").textContent=chatTotals.questions;
+  $("reactionCount").textContent=chatTotals.reactions;
   renderChatAnalysis(analysis);
 }
 
-async function fetchChatOnce() {
-  if (chatBusy || !chatRunning) return;
-
-  chatBusy = true;
-
-  try {
-    const url = validateYoutubeInput();
-    const body = {url};
-
-    if (chatPageToken) body.page_token = chatPageToken;
-
-    const data = await apiRequest("/youtube/live-chat", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(body)
+async function fetchChatOnce(){
+  if(chatBusy||!chatRunning)return;
+  chatBusy=true;
+  try{
+    const url=validateYoutubeInput();
+    const body={url};
+    if(chatPageToken)body.page_token=chatPageToken;
+    const data=await apiRequest("/youtube/live-chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
     });
-
-    if (!data.available) {
-      setStatus("chatStatus", data.message || "Live chat is not available.", "info");
-      stopChat();
-      return;
+    if(!data.available){
+      setStatus("chatStatus",data.message||"Live chat is not available.","info");
+      stopChat();return;
     }
-
     updateChatStats(data.analysis);
-    chatPageToken = data.next_page_token || null;
-
-    if (!chatPageToken) {
-      setStatus(
-        "chatStatus",
-        "No further chat page is available. Analysis stopped.",
-        "info"
-      );
-      stopChat();
-      return;
+    chatPageToken=data.next_page_token||null;
+    if(!chatPageToken){
+      setStatus("chatStatus","No further chat page is available. Analysis stopped.","info");
+      stopChat();return;
     }
-
-    setStatus("chatStatus", "Live chat analysis is running.", "good");
-
-  } catch (error) {
-    setStatus("chatStatus", error.message, "bad");
+    setStatus("chatStatus","Live chat analysis is running.","good");
+  }catch(error){
+    setStatus("chatStatus",error.message,"bad");
     stopChat();
-  } finally {
-    chatBusy = false;
-  }
+  }finally{chatBusy=false}
 }
 
-function startChat() {
-  if (chatRunning) return;
-
-  try {
-    validateYoutubeInput();
-  } catch (error) {
-    setStatus("chatStatus", error.message, "bad");
-    return;
-  }
-
-  chatRunning = true;
-  chatPageToken = null;
-
-  $("chatStartBtn").disabled = true;
-  $("chatStopBtn").disabled = false;
-
-  setStatus("chatStatus", "Starting chat analysis...", "info");
-
+function startChat(){
+  if(chatRunning)return;
+  try{validateYoutubeInput()}catch(error){setStatus("chatStatus",error.message,"bad");return}
+  chatRunning=true;chatPageToken=null;
+  $("chatStartBtn").disabled=true;$("chatStopBtn").disabled=false;
+  setStatus("chatStatus","Starting chat analysis...","info");
   fetchChatOnce();
-
-  chatTimer = setInterval(() => {
-    if (chatRunning && chatPageToken) fetchChatOnce();
-  }, 6000);
+  chatTimer=setInterval(()=>{if(chatRunning&&chatPageToken)fetchChatOnce()},6000);
 }
 
-function stopChat() {
-  chatRunning = false;
-
-  if (chatTimer) {
-    clearInterval(chatTimer);
-    chatTimer = null;
-  }
-
-  $("chatStartBtn").disabled = false;
-  $("chatStopBtn").disabled = true;
+function stopChat(){
+  chatRunning=false;
+  if(chatTimer){clearInterval(chatTimer);chatTimer=null}
+  $("chatStartBtn").disabled=false;$("chatStopBtn").disabled=true;
 }
 
 /* VIDEO PREVIEW */
-$("videoFile").addEventListener("change", function() {
-  const file = this.files && this.files[0];
-
-  if (!file) {
-    $("previewWrap").classList.add("hidden");
-    return;
-  }
-
-  if (selectedVideoUrl) URL.revokeObjectURL(selectedVideoUrl);
-
-  selectedVideoUrl = URL.createObjectURL(file);
-  $("videoPreview").src = selectedVideoUrl;
-
-  $("fileDetails").textContent =
-    file.name + " · " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
-
+$("videoFile").addEventListener("change",function(){
+  const file=this.files&&this.files[0];
+  if(!file){$("previewWrap").classList.add("hidden");return}
+  if(selectedVideoUrl)URL.revokeObjectURL(selectedVideoUrl);
+  selectedVideoUrl=URL.createObjectURL(file);
+  $("videoPreview").src=selectedVideoUrl;
+  $("fileDetails").textContent=file.name+" · "+(file.size/(1024*1024)).toFixed(2)+" MB";
   $("previewWrap").classList.remove("hidden");
-  setStatus("uploadStatus", "Video selected. Ready to upload.", "good");
+  setStatus("uploadStatus","Video selected. Ready to upload.","good");
 });
 
 /* VIDEO UPLOAD */
-async function uploadVideo() {
-  const button = $("uploadBtn");
-  const file = $("videoFile").files[0];
-
-  if (!file) {
-    setStatus("uploadStatus", "Please select a video file.", "bad");
-    return;
+async function uploadVideo(){
+  const button=$("uploadBtn");
+  const file=$("videoFile").files[0];
+  if(!file){setStatus("uploadStatus","Please select a video file.","bad");return}
+  if(file.size>250*1024*1024){setStatus("uploadStatus","This video exceeds the 250 MB limit.","bad");return}
+  const sourceMode=$("sourceMode").value;
+  const youtubeUrl=$("uploadYoutubeUrl").value.trim();
+  if(sourceMode==="youtube"&&!youtubeUrl){
+    setStatus("uploadStatus","Please enter the matching YouTube URL.","bad");return;
   }
-
-  if (file.size > 250 * 1024 * 1024) {
-    setStatus("uploadStatus", "This video exceeds the 250 MB limit.", "bad");
-    return;
-  }
-
-  const sourceMode = $("sourceMode").value;
-  const youtubeUrl = $("uploadYoutubeUrl").value.trim();
-
-  if (sourceMode === "youtube" && !youtubeUrl) {
-    setStatus("uploadStatus", "Please enter the matching YouTube URL.", "bad");
-    return;
-  }
-
-  const form = new FormData();
-  form.append("video", file);
-  form.append("source_mode", sourceMode);
-
-  if (sourceMode === "youtube") {
-    form.append("youtube_url", youtubeUrl);
-  }
-
-  button.disabled = true;
-  setStatus("uploadStatus", "Uploading video. Please wait...", "info");
-
-  try {
-    const data = await apiRequest("/upload", {
-      method: "POST",
-      body: form
-    });
-
-    currentJob = data.job_id;
-
-    setStatus(
-      "uploadStatus",
-      "Upload successful. Your job ID is " + currentJob,
-      "good"
-    );
-
-    setStatus("jobStatus", "Job queued. Waiting for processing...", "info");
-
-    $("progressBar").style.width = "0%";
-    $("progressText").textContent = "0%";
-    $("clips").innerHTML =
-      '<div class="small">VYRO is preparing your clips...</div>';
-
+  const form=new FormData();
+  form.append("video",file);form.append("source_mode",sourceMode);
+  if(sourceMode==="youtube")form.append("youtube_url",youtubeUrl);
+  button.disabled=true;
+  setStatus("uploadStatus","Uploading video. Please wait...","info");
+  try{
+    const data=await apiRequest("/upload",{method:"POST",body:form});
+    currentJob=data.job_id;
+    setStatus("uploadStatus","Upload successful. Your job ID is "+currentJob,"good");
+    setStatus("jobStatus","Job queued. Waiting for processing...","info");
+    $("progressBar").style.width="0%";$("progressText").textContent="0%";
+    $("clips").innerHTML='<div class="small">VYRO is preparing your clips...</div>';
     startJobPolling();
-
-  } catch (error) {
-    setStatus("uploadStatus", error.message, "bad");
-  } finally {
-    button.disabled = false;
-  }
+  }catch(error){
+    setStatus("uploadStatus",error.message,"bad");
+  }finally{button.disabled=false}
 }
 
 /* JOB STATUS */
-function startJobPolling() {
-  if (pollTimer) clearInterval(pollTimer);
-
-  pollJob();
-  pollTimer = setInterval(pollJob, 4000);
+function startJobPolling(){
+  if(pollTimer)clearInterval(pollTimer);
+  pollJob();pollTimer=setInterval(pollJob,4000);
 }
 
-async function pollJob() {
-  if (!currentJob) return;
-
-  try {
-    const data = await apiRequest(
-      "/status/" + encodeURIComponent(currentJob)
-    );
-
-    const progress = Number(data.progress || 0);
-
-    $("progressBar").style.width =
-      Math.max(0, Math.min(100, progress)) + "%";
-
-    $("progressText").textContent = progress + "%";
-
-    setStatus(
-      "jobStatus",
-      (data.stage || data.status || "Processing") +
-      "\nStatus: " + data.status,
-      data.status === "failed" ? "bad" : "info"
-    );
-
-    if (data.clips && data.clips.length) renderClips(data.clips);
-
-    if (data.status === "completed") {
-      setStatus(
-        "jobStatus",
-        "Processing completed successfully. Your clips are ready.",
-        "good"
-      );
-
-      clearInterval(pollTimer);
-      pollTimer = null;
+async function pollJob(){
+  if(!currentJob)return;
+  try{
+    const data=await apiRequest("/status/"+encodeURIComponent(currentJob));
+    const progress=Number(data.progress||0);
+    $("progressBar").style.width=Math.max(0,Math.min(100,progress))+"%";
+    $("progressText").textContent=progress+"%";
+    setStatus("jobStatus",(data.stage||data.status||"Processing")+"\nStatus: "+data.status,data.status==="failed"?"bad":"info");
+    if(data.clips&&data.clips.length)renderClips(data.clips);
+    if(data.status==="completed"){
+      setStatus("jobStatus","Processing completed successfully. Your clips are ready.","good");
+      clearInterval(pollTimer);pollTimer=null;
     }
-
-    if (data.status === "failed") {
-      setStatus("jobStatus", data.error || "Video processing failed.", "bad");
-
-      clearInterval(pollTimer);
-      pollTimer = null;
+    if(data.status==="failed"){
+      setStatus("jobStatus",data.error||"Video processing failed.","bad");
+      clearInterval(pollTimer);pollTimer=null;
     }
-
-  } catch (error) {
-    setStatus("jobStatus", error.message, "bad");
-  }
+  }catch(error){setStatus("jobStatus",error.message,"bad")}
 }
 
 /* CLIP RESULTS */
-function renderClips(clips) {
-  const container = $("clips");
-  container.innerHTML = "";
-
-  if (!clips || !clips.length) {
-    container.innerHTML =
-      '<div class="small">No clips generated yet.</div>';
-    return;
+function renderClips(clips){
+  const container=$("clips");
+  container.innerHTML="";
+  if(!clips||!clips.length){
+    container.innerHTML='<div class="small">No clips generated yet.</div>';return;
   }
-
-  clips.forEach((clip, index) => {
-    const item = document.createElement("div");
-    item.className = "clip";
-
-    const details = document.createElement("div");
-
-    const title = document.createElement("strong");
-    title.textContent = clip.name || "VYRO Clip " + (index + 1);
-
-    const time = document.createElement("span");
-    time.textContent =
-      "Start: " + Number(clip.start || 0).toFixed(1) +
-      "s · End: " + Number(clip.end || 0).toFixed(1) +
-      "s · Duration: " + Number(clip.duration || 0).toFixed(1) + "s";
-
-    const score = document.createElement("span");
-    score.textContent = "Highlight score: " + (clip.score ?? "N/A");
-
-    details.append(title, time, score);
-
-    const link = document.createElement("a");
-    const path = clip.download_url || clip.url ||
-      (clip.filename ? "/clips/" + clip.filename : "");
-
-    if (path.startsWith("/")) {
-      link.href = API_BASE + path;
-    } else if (path.startsWith("https://")) {
-      link.href = path;
-    } else {
-      link.href = "#";
+  clips.forEach((clip,index)=>{
+    const item=document.createElement("div");item.className="clip";
+    const details=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=clip.name||"VYRO Clip "+(index+1);
+    const start=Number(clip.start||0);
+    const end=Number(clip.end||0);
+    const duration=getClipDuration(clip);
+    const time=document.createElement("span");
+    time.textContent="Start: "+start.toFixed(1)+"s · End: "+end.toFixed(1)+"s · Duration: "+duration.toFixed(1)+"s";
+    const score=document.createElement("span");
+    score.textContent="Highlight score: "+(clip.score??"N/A");
+    details.append(title,time,score);
+    const link=document.createElement("a");
+    const downloadUrl=resolveClipDownloadUrl(clip);
+    if(downloadUrl){
+      link.href=downloadUrl;
+      link.target="_blank";
+      link.rel="noopener";
+      link.download=clip.filename||"vyro-clip-"+(index+1)+".mp4";
+      link.textContent="Download MP4";
+      link.setAttribute("aria-label","Download VYRO clip "+(index+1)+" as MP4");
+    }else{
+      link.removeAttribute("href");
+      link.textContent="Download unavailable";
+      link.setAttribute("aria-disabled","true");
+      link.style.opacity=".55";
+      link.style.cursor="not-allowed";
     }
-
-    link.textContent = "Download MP4";
-    link.download = clip.filename || "vyro-clip-" + (index + 1) + ".mp4";
-
-    item.append(details, link);
-    container.appendChild(item);
+    item.append(details,link);container.appendChild(item);
   });
 }
 
 /* BACKEND HEALTH */
-async function checkHealth() {
-  setStatus("healthStatus", "Checking backend connection...", "info");
-
-  try {
-    const data = await apiRequest("/health");
-
-    setStatus(
-      "healthStatus",
-      "Backend connected successfully.\n" +
-      "Version: " + data.version +
-      "\nYouTube API configured: " +
-      (data.youtube_api_configured ? "Yes" : "No") +
-      "\nStorage ready: " +
-      (data.storage_ready ? "Yes" : "No"),
-      "good"
-    );
-
-  } catch (error) {
-    setStatus("healthStatus", error.message, "bad");
-  }
+async function checkHealth(){
+  setStatus("healthStatus","Checking backend connection...","info");
+  try{
+    const data=await apiRequest("/health");
+    setStatus("healthStatus","Backend connected successfully.\nVersion: "+data.version+
+      "\nYouTube API configured: "+(data.youtube_api_configured?"Yes":"No")+
+      "\nStorage ready: "+(data.storage_ready?"Yes":"No"),"good");
+  }catch(error){setStatus("healthStatus",error.message,"bad")}
 }
 
 /* INITIALISE */
 sourceChanged();
-
-window.addEventListener("beforeunload", () => {
+window.addEventListener("beforeunload",()=>{
   stopChat();
-
-  if (pollTimer) clearInterval(pollTimer);
-
-  if (selectedVideoUrl) {
-    URL.revokeObjectURL(selectedVideoUrl);
-  }
+  if(pollTimer)clearInterval(pollTimer);
+  if(selectedVideoUrl)URL.revokeObjectURL(selectedVideoUrl);
 });
 </script>
-
 </body>
 </html>
