@@ -75,7 +75,7 @@ footer{text-align:center;padding:30px 10px;color:#68728c;font-size:12px}
 <div class="app">
 <header>
   <div class="logo">VYRO<span> CLIPS</span></div>
-  <div class="version">AI VIDEO STUDIO · 4.1</div>
+  <div class="version">AI VIDEO STUDIO · 4.0.4</div>
 </header>
 
 <section class="hero">
@@ -300,10 +300,13 @@ async function checkLive(){
     const data=await apiRequest("/youtube/live-status",{
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})
     });
-    let message=data.status||"Status unavailable";
+    const liveStatus=data.live_status||data.status||"unknown";
+    const isLive=typeof data.is_live==="boolean"?data.is_live:liveStatus==="live";
+    const isUpcoming=typeof data.is_upcoming==="boolean"?data.is_upcoming:liveStatus==="upcoming";
+    let message=liveStatus.replaceAll("_"," ");
     if(data.title)message+="\n"+data.title;
-    if(data.is_live)message+="\nThis stream is currently live.";
-    else if(data.is_upcoming)message+="\nThis stream is upcoming.";
+    if(isLive)message+="\nThis stream is currently live.";
+    else if(isUpcoming)message+="\nThis stream is upcoming.";
     else message+="\nThis video is not currently live.";
     setStatus("liveStatus",message,"good");
   }catch(error){
@@ -333,16 +336,16 @@ function renderChatAnalysis(analysis){
   }else{
     topics.forEach(item=>{
       const row=document.createElement("div");row.className="topic-item";
-      const name=document.createElement("span");name.textContent=item.topic||"Topic";
+      const name=document.createElement("span");name.textContent=item.topic||item.word||"Topic";
       const count=document.createElement("strong");count.textContent=item.count??0;
       row.append(name,count);$("topics").appendChild(row);
     });
   }
-  (analysis.recent_messages||[]).forEach(item=>addChatMessage(item));
+  (analysis.recent_messages||analysis.sample_messages||[]).forEach(item=>addChatMessage(item));
 }
 
 function addChatMessage(item){
-  const message=item.message||"";
+  const message=item.message||item.text||"";
   const author=item.author||"Viewer";
   const key=author+"|"+message+"|"+(item.published_at||"");
   if(chatSeen.has(key))return;
@@ -377,11 +380,11 @@ async function fetchChatOnce(){
     const data=await apiRequest("/youtube/live-chat",{
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
     });
-    if(!data.available){
+    if(!(data.available??data.chat_available)){
       setStatus("chatStatus",data.message||"Live chat is not available.","info");
       stopChat();return;
     }
-    updateChatStats(data.analysis);
+    updateChatStats(data.analysis||data.messages);
     chatPageToken=data.next_page_token||null;
     if(!chatPageToken){
       setStatus("chatStatus","No further chat page is available. Analysis stopped.","info");
