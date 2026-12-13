@@ -34,14 +34,15 @@ from pydantic import BaseModel
 from faster_whisper import WhisperModel
 from scenedetect import open_video, SceneManager
 from scenedetect.detectors import ContentDetector
+import vyro_intel  # Batch 3: LivePulse chat intelligence (stdlib only)
 
 
 # =========================================================
-# VYRO CLIPS 4.0.3  (test build on top of the 4.0 engine, commit cc76591)
+# VYRO CLIPS 4.1.0  (test build: Batch 3 chat intelligence on top of 4.0.4)
 # UPLOAD + URL IMPORT + YOUTUBE INSPECTOR + LIVEPULSE + CHAT
 # =========================================================
 
-VERSION = "4.0.4"
+VERSION = "4.1.0"
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("vyro")
@@ -377,24 +378,13 @@ def fetch_youtube_live_status(video_id):
 # =========================================================
 
 def analyse_live_chat_messages(items, actual_start_time=None):
-    stop_words = {
-        "the", "and", "for", "you", "are", "this", "that",
-        "with", "have", "what", "when", "where", "why",
-        "how", "who", "was", "were", "will", "would",
-        "can", "could", "should", "just", "not", "but",
-        "all", "they", "them", "his", "her", "she", "him",
-        "its", "our", "your", "from", "there", "here",
-        "about", "then", "than", "too", "very", "lol",
-        "bro", "guys", "yeah", "yes", "no", "ok", "okay",
-        "omg", "www", "http", "https"
-    }
+    """LivePulse analysis. Logic lives in vyro_intel.py (Batch 3).
 
-    messages = []
-    topics = Counter()
-    buckets = {}
-
-    question_count = 0
-    reaction_count = 0
+    Returns the Batch 2 keys (message_count, question_count, reaction_count,
+    top_topics, highlight_moments, sample_messages) plus the Batch 3 keys
+    (usable_message_count, spam_count, reaction_breakdown, topics_status).
+    Author identifiers are never returned.
+    """
     start_dt = None
 
     if actual_start_time:
@@ -405,23 +395,16 @@ def analyse_live_chat_messages(items, actual_start_time=None):
         except (ValueError, TypeError):
             start_dt = None
 
+    entries = []
+
     for item in items:
         snippet = item.get("snippet", {})
 
         message_text = (
             snippet.get("displayMessage")
-            or snippet.get("textMessageDetails", {}).get(
-                "messageText"
-            )
+            or snippet.get("textMessageDetails", {}).get("messageText")
             or ""
         )
-
-        message_text = re.sub(
-            r"\s+", " ", str(message_text)
-        ).strip()[:500]
-
-        if not message_text:
-            continue
 
         published_at = snippet.get("publishedAt")
         relative_seconds = None
@@ -438,86 +421,16 @@ def analyse_live_chat_messages(items, actual_start_time=None):
             except (ValueError, TypeError):
                 pass
 
-        lowered = message_text.lower()
+        author = (item.get("authorDetails") or {}).get("channelId")
 
-        is_question = (
-            "?" in message_text
-            or lowered.startswith(
-                ("why ", "how ", "what ", "when ", "where ")
-            )
-        )
-
-        is_reaction = bool(
-            re.search(
-                r"😂|🤣|😭|🔥|❤️|😍|😮|😱|👏|💀|🎉|💯",
-                message_text
-            )
-        )
-
-        question_count += int(is_question)
-        reaction_count += int(is_reaction)
-
-        for word in re.findall(r"[a-zA-Z]{3,}", lowered):
-            if word not in stop_words:
-                topics[word] += 1
-
-        if relative_seconds is not None:
-            bucket_start = (relative_seconds // 30) * 30
-
-            bucket = buckets.setdefault(
-                bucket_start,
-                {
-                    "start_seconds": bucket_start,
-                    "end_seconds": bucket_start + 30,
-                    "messages": 0,
-                    "questions": 0,
-                    "reactions": 0
-                }
-            )
-
-            bucket["messages"] += 1
-            bucket["questions"] += int(is_question)
-            bucket["reactions"] += int(is_reaction)
-
-        messages.append({
-            "text": message_text,
+        entries.append({
+            "text": str(message_text),
             "published_at": published_at,
-            "is_question": is_question,
-            "is_reaction": is_reaction,
-            "relative_seconds": relative_seconds
+            "relative_seconds": relative_seconds,
+            "author": author,
         })
 
-    moments = []
-
-    for bucket in buckets.values():
-        score = (
-            bucket["messages"]
-            + bucket["questions"] * 1.5
-            + bucket["reactions"] * 0.75
-        )
-
-        moments.append({
-            **bucket,
-            "score": round(score, 2)
-        })
-
-    moments.sort(key=lambda item: item["score"], reverse=True)
-
-    top_topics = [
-        {"word": word, "count": count}
-        for word, count in topics.most_common(10)
-        if count >= 2
-    ]
-
-    return {
-        "message_count": len(messages),
-        "question_count": question_count,
-        "reaction_count": reaction_count,
-        "top_topics": top_topics,
-        "highlight_moments": moments[:8],
-        "sample_messages": messages[-30:]
-    }
-
+    return vyro_intel.analyse_chat(entries)
 
 def fetch_youtube_live_chat(video_id, page_token=None):
     video_data = youtube_api_get(
